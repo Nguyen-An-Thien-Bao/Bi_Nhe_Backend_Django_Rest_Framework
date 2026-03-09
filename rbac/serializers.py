@@ -10,6 +10,13 @@ class RegisterSerializer(serializers.ModelSerializer):
         # fields = "__all__"
 
     def create(self, validated_data):
+        request = self.context["request"]
+        if not request.user.is_authenticated:
+            validated_data["role"] = "customer"
+
+        elif request.user.role != "admin":
+            validated_data["role"] = "customer"
+
         user = User.objects.create_user(
             email=validated_data["email"],
             username=validated_data["username"],

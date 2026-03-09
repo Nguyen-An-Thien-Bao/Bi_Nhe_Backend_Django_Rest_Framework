@@ -1,5 +1,21 @@
 from rest_framework.permissions import BasePermission, SAFE_METHODS
-from django.template.context_processors import request
+
+# class ProductDetailPermission(BasePermission):
+#     def has_permission(self, request, view):
+#         if request.method == "POST" and (request.user.is_authenticated and request.user.role in ["admin", "staff"]):
+#             return True
+#         else: return False
+    
+#     def has_object_permission(self, request, view, obj):
+#         # GET detail -> ai cũng xem được
+#         if request.method in SAFE_METHODS:
+#             return True
+
+#         # update / delete
+#         return (
+#             request.user.is_authenticated and
+#             request.user.role in ["admin", "staff"]
+#         )
 
 class ProductPermission(BasePermission):
     def has_permission(self, request, view):

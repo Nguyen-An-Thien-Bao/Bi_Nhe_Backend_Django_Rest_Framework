@@ -1,13 +1,10 @@
 from rest_framework import serializers
-
 from products.models import Product, ProductVariant, Category
-
-
+from reviews.serializers import ReviewSerializer
 
 
 class ProductVariantSerializer(serializers.ModelSerializer):
     product = serializers.PrimaryKeyRelatedField(read_only=True)
-
     class Meta:
         model = ProductVariant
         fields = "__all__"
@@ -15,6 +12,7 @@ class ProductVariantSerializer(serializers.ModelSerializer):
 
 class ProductSerializer(serializers.ModelSerializer):
     variants = ProductVariantSerializer(many=True)
+    reviews = ReviewSerializer(many=True)
     class Meta:
         model = Product
         fields = "__all__"
@@ -37,3 +35,24 @@ class CategorySerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         return super().create(validated_data)
+
+
+# Get Product Detail For Variant Detail View
+class ProductDetailSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Product
+        fields = [
+            "id",
+            "name",
+            "price",
+            "material",
+            "slug",
+            "category",
+            "created_at"
+        ]
+    
+class ProductVariantDetailSerializer(serializers.ModelSerializer):
+    product = ProductDetailSerializer(read_only=True)
+    class Meta:
+        model = ProductVariant
+        fields = "__all__"
